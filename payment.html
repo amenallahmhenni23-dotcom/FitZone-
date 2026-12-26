@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demo checkout for the FitZone Premium membership. No real payment is made.">
+  <title>Checkout (demo) | FitZone</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">FitZone</a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="generator.html">Plan generator</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Checkout: Premium membership</h1>
+    <p class="notice" role="note">
+      Demo only. No real payment is made and nothing is stored or sent.
+      Use the test card number 4242 4242 4242 4242, any future expiry date and any 3-digit code.
+    </p>
+
+    <div class="checkout">
+      <section aria-labelledby="order-title">
+        <h2 id="order-title">Your order</h2>
+
+        <div class="form-group">
+          <label for="pay-duration">Duration</label>
+          <select id="pay-duration" name="duration">
+            <option value="1">1 month</option>
+            <option value="3">3 months</option>
+            <option value="6">6 months (10% off)</option>
+            <option value="12">12 months (10% off)</option>
+          </select>
+        </div>
+
+        <div id="pay-summary" class="calc-summary" aria-live="polite">
+          <h3>Order summary</h3>
+          <dl>
+            <dt>Premium ($59 per month)</dt>
+            <dd id="pay-subtotal">$0.00</dd>
+            <dt>Discount</dt>
+            <dd id="pay-discount">$0.00</dd>
+            <dt>VAT (19%)</dt>
+            <dd id="pay-vat">$0.00</dd>
+            <dt class="total-label">Total</dt>
+            <dd class="total-value"><output id="pay-total" for="pay-duration">$0.00</output></dd>
+          </dl>
+        </div>
+      </section>
+
+      <section aria-labelledby="payment-title">
+        <h2 id="payment-title">Payment details</h2>
+        <p>All fields are required.</p>
+
+        <form id="pay-form" novalidate>
+          <div class="form-group">
+            <label for="pay-name">Name on card</label>
+            <input type="text" id="pay-name" name="name" autocomplete="off" required aria-describedby="pay-name-error">
+            <span id="pay-name-error" class="error-message" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="pay-email">Email for the receipt</label>
+            <input type="email" id="pay-email" name="email" autocomplete="off" required aria-describedby="pay-email-error">
+            <span id="pay-email-error" class="error-message" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="pay-card">Card number</label>
+            <input type="text" id="pay-card" name="card" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" required aria-describedby="pay-card-error">
+            <span id="pay-card-error" class="error-message" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="pay-expiry">Expiry date (MM/YY)</label>
+            <input type="text" id="pay-expiry" name="expiry" inputmode="numeric" autocomplete="off" placeholder="08/29" required aria-describedby="pay-expiry-error">
+            <span id="pay-expiry-error" class="error-message" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="pay-cvc">Security code (3 digits)</label>
+            <input type="text" id="pay-cvc" name="cvc" inputmode="numeric" autocomplete="off" placeholder="123" required aria-describedby="pay-cvc-error">
+            <span id="pay-cvc-error" class="error-message" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Pay now (demo)</button>
+          <p id="pay-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 FitZone. All rights reserved.</p>
+    <nav aria-label="Footer navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="generator.html">Plan generator</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script src="js/payment.js" defer></script>
+</body>
+</html>

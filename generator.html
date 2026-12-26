@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fill in a short form and get your free personalized weekly workout plan.">
+  <title>Plan generator | FitZone</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">FitZone</a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="generator.html" aria-current="page">Plan generator</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <main id="main">
+      <main id="main">
+  <img class="page-photo" src="images/generator.png"alt="Yoga mat and weights ready for a home workout" width="80" height="100>
+  <h1>Build your free weekly plan</h1>
+  <p>Answer four questions. Your plan appears below the form, with no page reload. All fields are required.</p>
+
+  
+
+    <section aria-labelledby="form-title">
+      <h2 id="form-title">Your details</h2>
+
+      <form id="plan-form" novalidate>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+
+        <div class="form-group">
+          <label for="goal">Goal</label>
+          <select id="goal" name="goal" required aria-describedby="goal-error">
+            <option value="">Choose your goal</option>
+            <option value="lose-weight">Lose weight</option>
+            <option value="build-muscle">Build muscle</option>
+            <option value="endurance">Improve endurance</option>
+            <option value="flexibility">Stay flexible and mobile</option>
+          </select>
+          <span id="goal-error" class="error-message" aria-live="polite"></span>
+        </div>
+
+        <fieldset class="form-group" aria-describedby="level-error">
+          <legend>Level</legend>
+          <div class="radio-option">
+            <input type="radio" id="level-beginner" name="level" value="beginner" required>
+            <label for="level-beginner">Beginner</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="level-intermediate" name="level" value="intermediate">
+            <label for="level-intermediate">Intermediate</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="level-advanced" name="level" value="advanced">
+            <label for="level-advanced">Advanced</label>
+          </div>
+          <span id="level-error" class="error-message" aria-live="polite"></span>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="days">Days per week</label>
+          <input type="number" id="days" name="days" min="1" max="7" inputmode="numeric" required aria-describedby="days-hint days-error">
+          <span id="days-hint" class="hint">Enter a number from 1 to 7.</span>
+          <span id="days-error" class="error-message" aria-live="polite"></span>
+        </div>
+
+        <fieldset class="form-group" aria-describedby="place-error">
+          <legend>Place</legend>
+          <div class="radio-option">
+            <input type="radio" id="place-home" name="place" value="home" required>
+            <label for="place-home">Home</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="place-gym" name="place" value="gym">
+            <label for="place-gym">Gym</label>
+          </div>
+          <span id="place-error" class="error-message" aria-live="polite"></span>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary">Generate my plan</button>
+      </form>
+    </section>
+
+    <!-- Result area: generator.js fills #plan-output and #membership-text -->
+    <section id="result" aria-labelledby="result-title" aria-live="polite" tabindex="-1" hidden>
+      <h2 id="result-title">Your weekly plan</h2>
+      <div id="plan-output"></div>
+
+      <div id="membership-box" class="membership-box">
+        <h3>Recommended membership</h3>
+        <p id="membership-text"></p>
+        <a class="btn btn-secondary" href="pricing.html">Compare memberships</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 FitZone. All rights reserved.</p>
+    <nav aria-label="Footer navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script src="js/generator.js" defer></script>
+</body>
+</html>

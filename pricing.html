@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare FitZone Basic, Plus and Premium memberships and calculate your total cost.">
+  <title>Pricing | FitZone</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">FitZone</a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="generator.html">Plan generator</a></li>
+        <li><a href="pricing.html" aria-current="page">Pricing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Memberships and pricing</h1>
+    <p>Compare the three plans, then use the calculator to see your total before you commit.</p>
+
+    <section aria-labelledby="plans-title">
+      <h2 id="plans-title">Compare plans</h2>
+      <div class="plan-grid">
+        <article class="plan-card" id="card-basic" aria-labelledby="plan-basic-title">
+          <h3 id="plan-basic-title">Basic</h3>
+          <p class="plan-price"><span class="amount">$19</span> per month</p>
+          <ul>
+            <li>Free weekly plan</li>
+            <li>Home workout library</li>
+            <li>Email support</li>
+          </ul>
+        </article>
+
+        <article class="plan-card" id="card-plus" aria-labelledby="plan-plus-title">
+          <h3 id="plan-plus-title">Plus</h3>
+          <p class="plan-price"><span class="amount">$39</span> per month</p>
+          <ul>
+            <li>Everything in Basic</li>
+            <li>Gym and home programs</li>
+            <li>Monthly plan updates</li>
+            <li>Live group classes</li>
+          </ul>
+        </article>
+
+        <article class="plan-card" id="card-premium" aria-labelledby="plan-premium-title">
+          <h3 id="plan-premium-title">Premium</h3>
+          <p class="plan-price"><span class="amount">$59</span> per month</p>
+          <ul>
+            <li>Everything in Plus</li>
+            <li>Weekly coach check-ins</li>
+            <li>Nutrition guidance</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="btn btn-primary" href="payment.html">Pay for Premium</a>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="calc-title">
+      <h2 id="calc-title">Cost calculator</h2>
+      <p>Your total updates as you change the options.</p>
+
+      <form id="calc-form" novalidate>
+        <div class="form-group">
+          <label for="calc-plan">Plan</label>
+          <select id="calc-plan" name="plan">
+            <option value="19">Basic ($19 per month)</option>
+            <option value="39">Plus ($39 per month)</option>
+            <option value="59">Premium ($59 per month)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="calc-duration">Duration</label>
+          <select id="calc-duration" name="duration">
+            <option value="1">1 month</option>
+            <option value="3">3 months</option>
+            <option value="6">6 months</option>
+            <option value="12">12 months</option>
+          </select>
+        </div>
+
+        <fieldset class="form-group">
+          <legend>Add-ons (price per month)</legend>
+          <div class="checkbox-option">
+            <input type="checkbox" id="addon-coaching" name="addons" value="15">
+            <label for="addon-coaching">Personal coaching ($15)</label>
+          </div>
+          <div class="checkbox-option">
+            <input type="checkbox" id="addon-nutrition" name="addons" value="10">
+            <label for="addon-nutrition">Nutrition guide ($10)</label>
+          </div>
+          <div class="checkbox-option">
+            <input type="checkbox" id="addon-tracker" name="addons" value="5">
+            <label for="addon-tracker">Progress tracker ($5)</label>
+          </div>
+        </fieldset>
+      </form>
+
+      <!-- Live summary: pricing.js writes the numbers into the <output>/<dd> elements -->
+      <section id="calc-summary" class="calc-summary" aria-labelledby="summary-title" aria-live="polite">
+        <h3 id="summary-title">Your total</h3>
+        <dl>
+          <dt>Subtotal</dt>
+          <dd id="out-subtotal">$0.00</dd>
+          <dt>Discount</dt>
+          <dd id="out-discount">$0.00</dd>
+          <dt>VAT</dt>
+          <dd id="out-vat">$0.00</dd>
+          <dt class="total-label">Total</dt>
+          <dd class="total-value"><output id="out-total" for="calc-plan calc-duration addon-coaching addon-nutrition addon-tracker">$0.00</output></dd>
+        </dl>
+        <a class="btn btn-primary" href="contact.html">Ask about this plan</a>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 FitZone. All rights reserved.</p>
+    <nav aria-label="Footer navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="generator.html">Plan generator</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <script src="js/pricing.js" defer></script>
+</body>
+</html>
